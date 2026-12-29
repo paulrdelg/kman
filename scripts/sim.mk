@@ -27,6 +27,7 @@ init:
 build:
 	@echo 'building...'
 	$(VCOM) $(ARGS) -work dut_lib src/dut/por_sync.vhd
+	$(VCOM) $(ARGS) -work dut_lib src/dut/dut_pkg.vhd
 	$(VCOM) $(ARGS) -work dut_lib src/dut/top.vhd
 
 sim:
