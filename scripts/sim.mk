@@ -29,9 +29,11 @@ build:
 	$(VCOM) $(ARGS) -work dut_lib src/dut/por_sync.vhd
 	$(VCOM) $(ARGS) -work dut_lib src/dut/dut_pkg.vhd
 	$(VCOM) $(ARGS) -work dut_lib src/dut/top.vhd
+	vlog -sv $(ARGS) -work tb_lib src/tb/clk_gen.sv
+	vlog -sv $(ARGS) -work tb_lib src/tb/tb_top.sv
 
 sim:
-	$(VSIM) -c dut_lib.tb_top -do "run -all; quit -f"
+	$(VSIM) $(ARGS) -c tb_lib.tb_top -do "run -all; quit -f"
 
 gui:
 	$(VSIM) dut_lib.tb_top -do "add wave -r /*; run -all"
